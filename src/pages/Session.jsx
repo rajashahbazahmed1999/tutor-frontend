@@ -1,11 +1,13 @@
 import { useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 function Session() {
   const { tutId } = useParams();
+  const navigate = useNavigate();
 
   const submitBooking = (e) => {
     e.preventDefault();
-    alert(`Booking confirmed for Tutor #${tutId}`);
+    navigate("/payment")
   }
 
   return (
