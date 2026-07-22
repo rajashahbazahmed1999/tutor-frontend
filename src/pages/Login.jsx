@@ -1,99 +1,100 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import API from "../api/api";
+import { motion } from "framer-motion";
+import Button from "../components/Button";
+import Input from "../components/Input";
+import { SiYouhodler } from "react-icons/si";
 
-function Login() {
+const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
-  
   const [error, setError] = useState("");
-
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     if (!email.trim() || !password.trim()) {
       setError("Email and Password are required");
       return;
     }
-
     try {
       setError("");
-
-      const res = await API.post("/auth/login", {
-        email,
-        password
-      });
-
- 
+      const res = await API.post("/auth/login", { email, password });
       localStorage.setItem("token", res.data.token);
       localStorage.setItem("role", res.data.user.role);
-
-      
-
       navigate("/dashboard");
-
     } catch (err) {
       setError(err.response?.data?.msg || "Invalid credentials");
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-blue-200 to-blue-600">
-      <div className="bg-white w-[420px] p-8 rounded-2xl shadow-xl">
-
-        <h2 className="text-2xl font-semibold text-center mb-2">
-          Login to Account
-        </h2>
-
-        <p className="text-gray-500 text-sm text-center mb-6">
-          Enter your credentials
-        </p>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.5 }}
+      className="min-h-screen flex items-center justify-center p-4"
+    >
+      <motion.div
+        initial={{ y: -20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.5, delay: 0.2 }}
+        className="w-full max-w-md p-8 space-y-8 bg-glass-white/10 backdrop-blur-xl rounded-3xl border border-border shadow-glass"
+      >
+        <div className="tsext-center">
+          <div className="flex justify-center mb-4">
+             <SiYouhodler size={40} className="text-primary" />
+          </div>
+          <h1 className="text-3xl font-bold text-text-primary">
+            Welcome Back
+          </h1>
+          <p className="text-text-secondary">
+            Login to continue your learning journey.
+          </p>
+        </div>
 
         {error && (
-          <div className="bg-red-100 text-red-600 p-3 rounded-lg text-sm mb-4">
+          <div className="bg-error/20 border border-error/50 text-error p-3 rounded-lg text-sm text-center">
             {error}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-
-          <div>
-            <label className="text-sm text-gray-600">Email address:</label>
-            <input
-              type="email"
-              placeholder="example@gmail.com"
-              className="w-full mt-1 p-3 border rounded-lg bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              value={email}
-              onChange={(e)=>setEmail(e.target.value)}
-            />
-          </div>
-
-          <div>
-            <label className="text-sm text-gray-600">Password</label>
-            <input
-              type="password"
-              placeholder="••••••••"
-              className="w-full mt-1 p-3 border rounded-lg bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              value={password}
-              onChange={(e)=>setPassword(e.target.value)}
-            />
-          </div>
-
-          <button
-            type="submit"
-            className="w-full bg-blue-500 text-white py-3 rounded-lg hover:bg-blue-600 transition"
-          >
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <Input
+            id="email"
+            label="Email Address"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+          <Input
+            id="password"
+            label="Password"
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+          <Button type="submit" variant="primary" className="w-full">
             Login
-          </button>
-
+          </Button>
         </form>
 
-      </div>
-    </div>
+        <p className="text-center text-sm text-text-secondary">
+          Don't have an account?{" "}
+          <Link
+            to="/signup"
+            className="font-medium text-primary hover:underline"
+          >
+            Sign up
+          </Link>
+        </p>
+      </motion.div>
+    </motion.div>
   );
-}
+};
 
 export default Login;

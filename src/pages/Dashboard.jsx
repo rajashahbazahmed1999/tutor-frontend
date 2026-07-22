@@ -1,56 +1,117 @@
-import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+import KpiCard from "../components/KpiCard";
+import { FiUsers, FiClipboard, FiDollarSign, FiActivity } from "react-icons/fi";
+
+const kpiData = [
+  {
+    title: "Total Tutors",
+    value: 45,
+    icon: FiUsers,
+    color: "#3b82f6", // blue-500
+  },
+  {
+    title: "Total Sessions",
+    value: 89,
+    icon: FiClipboard,
+    color: "#14b8a6", // teal-500
+  },
+  {
+    title: "Monthly Revenue",
+    value: 1250,
+    icon: FiDollarSign,
+    color: "#8b5cf6", // violet-500
+  },
+  {
+    title: "Active Students",
+    value: 120,
+    icon: FiActivity,
+    color: "#f97316", // orange-500
+  },
+];
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { y: 20, opacity: 0 },
+  visible: { y: 0, opacity: 1 },
+};
 
 function Dashboard() {
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("role");
-    navigate("/login");
-  };
-
   return (
-    <div className="min-h-screen flex bg-gray-100">
+    <motion.div
+      initial="hidden"
+      animate="visible"
+      variants={containerVariants}
+      className="flex-1 p-6 lg:p-10"
+    >
+      {/* Header */}
+      <motion.div variants={itemVariants} className="mb-10">
+        <h1 className="text-4xl font-bold text-text-primary">
+          Good morning, User!
+        </h1>
+        <p className="text-text-secondary mt-1">
+          Here's what's happening with your account today.
+        </p>
+      </motion.div>
 
-     
-      
+      {/* KPI Cards Grid */}
+      <motion.div
+        variants={containerVariants}
+        className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-10"
+      >
+        {kpiData.map((item, index) => (
+          <KpiCard
+            key={index}
+            title={item.title}
+            value={item.value}
+            icon={item.icon}
+            color={item.color}
+          />
+        ))}
+      </motion.div>
 
-      
-      <div className="flex-1 p-6">
-
-  
-        <div className="flex justify-between items-center mb-6">
-          <h1 className="text-2xl font-semibold">Dashboard</h1>
-
-          <button
-            onClick={handleLogout}
-            className="bg-red-500 text-white px-4 py-2 rounded-lg"
-          >
-            Logout
-          </button>
-        </div>
-
-       
-        <div className="grid grid-cols-3 gap-6">
-
-          <div className="bg-white p-6 rounded-xl shadow">
-            <h3 className="text-gray-500">Total Users</h3>
-            <p className="text-2xl font-bold">120</p>
+      {/* Main Content Area with Chart and Recent Activity */}
+      <motion.div
+        variants={containerVariants}
+        className="grid grid-cols-1 lg:grid-cols-3 gap-6"
+      >
+        {/* Chart Section */}
+        <motion.div
+          variants={itemVariants}
+          className="lg:col-span-2 p-6 bg-glass-white/10 backdrop-blur-xl rounded-3xl border border-border shadow-glass min-h-[300px]"
+        >
+          <h2 className="text-xl font-semibold text-text-primary mb-4">
+            Sessions Overview
+          </h2>
+          <div className="flex items-center justify-center h-full">
+            <p className="text-text-secondary">Chart will be displayed here.</p>
           </div>
+        </motion.div>
 
-          <div className="bg-white p-6 rounded-xl shadow">
-            <h3 className="text-gray-500">Total Tutors</h3>
-            <p className="text-2xl font-bold">45</p>
+        {/* Recent Activity Section */}
+        <motion.div
+          variants={itemVariants}
+          className="p-6 bg-glass-white/10 backdrop-blur-xl rounded-3xl border border-border shadow-glass min-h-[300px]"
+        >
+          <h2 className="text-xl font-semibold text-text-primary mb-4">
+            Recent Activity
+          </h2>
+          <div className="flex items-center justify-center h-full">
+            <p className="text-text-secondary">
+              Activity feed will be displayed here.
+            </p>
           </div>
-
-          <div className="bg-white p-6 rounded-xl shadow">
-            <h3 className="text-gray-500">Sessions</h3>
-            <p className="text-2xl font-bold">89</p>
-          </div>
-
-        </div>
-      </div>
-    </div>
+        </motion.div>
+      </motion.div>
+    </motion.div>
   );
 }
 
