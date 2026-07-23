@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import Button from "../components/Button";
 import Input from "../components/Input";
 
-// A simple Textarea component styled like the Input component
+
 const Textarea = ({ id, label, className = "", ...props }) => (
   <div className="relative">
     <textarea
@@ -23,7 +23,7 @@ const Textarea = ({ id, label, className = "", ...props }) => (
   </div>
 );
 
-// Helper function to parse price from string like "$50/hr"
+
 const parsePrice = (priceString) => {
   if (!priceString) return 50; // Default price
   const match = priceString.match(/(\d+)/);
@@ -33,7 +33,7 @@ const parsePrice = (priceString) => {
 function Session() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { tutor } = location.state || {}; // Get tutor from state
+  const { tutor } = location.state || {};
 
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
