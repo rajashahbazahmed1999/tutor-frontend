@@ -16,6 +16,8 @@ import Dashboard from './pages/Dashboard'
 import ProtectedRoute from './components/ProtectedRoute'
 import SignUp from './pages/Signup'
 import Payment from './pages/Payment'
+import LiveClasses from './pages/LiveClasses'
+import ManageLiveClasses from './pages/ManageLiveClasses'
 
 function App() {
   const location = useLocation();
@@ -40,6 +42,8 @@ function App() {
             <Route path="/verify" element={<ProtectedRoute><Verify /></ProtectedRoute>} />
             <Route path="/session/:tutId" element={<Session />} />
             <Route path="/payment" element={<Payment />} />
+            <Route path="/live-classes" element={<ProtectedRoute><LiveClasses /></ProtectedRoute>} />
+            <Route path="/manage-live-classes" element={<ProtectedRoute><ManageLiveClasses /></ProtectedRoute>} />
           </Routes>
         </AnimatePresence>
       </div>

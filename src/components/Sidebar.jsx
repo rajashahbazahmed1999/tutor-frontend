@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  FiHome, FiUsers, FiCalendar, FiCheckSquare, FiMessageSquare, FiUser, FiLogOut, FiArrowLeft, FiArrowRight, FiBarChart2, FiPhone
+  FiHome, FiUsers, FiCalendar, FiCheckSquare, FiMessageSquare, FiUser, FiLogOut, FiArrowLeft, FiArrowRight, FiBarChart2, FiPhone, FiVideo, FiSettings
 } from "react-icons/fi";
 import { SiYouhodler } from "react-icons/si";
 
@@ -11,6 +11,8 @@ const navItems = [
   { path: "/dashboard", icon: FiBarChart2, label: "Dashboard" },
   { path: "/tutors", icon: FiUsers, label: "Tutors" },
   { path: "/my-sessions", icon: FiCalendar, label: "My Sessions" },
+  { path: "/live-classes", icon: FiVideo, label: "Live Classes" },
+  { path: "/manage-live-classes", icon: FiSettings, label: "Manage Classes" },
   { path: "/verify", icon: FiCheckSquare, label: "Verify" },
   { path: "/blog", icon: FiMessageSquare, label: "Blog" },
   { path: "/contact", icon: FiPhone, label: "Contact" },
