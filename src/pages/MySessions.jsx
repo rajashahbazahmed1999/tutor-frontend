@@ -1,15 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import SessionCard from "../components/SessionCard";
-
-// Placeholder data - in a real app, this would come from an API
-const allSessions = [
-  { id: 1, tutor: "Dr. Evelyn Reed", subject: "Quantum Physics", date: "2024-07-28", time: "14:00", status: "Upcoming" },
-  { id: 2, tutor: "Prof. Alan Grant", subject: "Paleontology", date: "2024-07-29", time: "10:00", status: "Upcoming" },
-  { id: 3, tutor: "John Hammond", subject: "Genetics", date: "2024-07-15", time: "11:00", status: "Completed" },
-  { id: 4, tutor: "Ian Malcolm", subject: "Chaos Theory", date: "2024-07-12", time: "16:00", status: "Completed" },
-  { id: 5, tutor: "Ellie Sattler", subject: "Paleobotany", date: "2024-07-10", time: "09:00", status: "Cancelled" },
-];
+import API from "../api/api";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -22,9 +14,34 @@ const containerVariants = {
 };
 
 const MySessions = () => {
+  const [sessions, setSessions] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const [filter, setFilter] = useState("Upcoming");
 
-  const filteredSessions = allSessions.filter((session) => session.status === filter);
+  useEffect(() => {
+    const fetchSessions = async () => {
+      try {
+        setLoading(true);
+        // Assuming an endpoint that returns sessions for the logged-in user
+        const res = await API.get('/sessions/my-sessions');
+        setSessions(res.data);
+        setError("");
+      } catch (err) {
+        console.error("Failed to fetch sessions:", err);
+        setError("Could not load your sessions. Please try again later.");
+        setSessions([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchSessions();
+  }, []);
+
+  const filteredSessions = sessions.filter((session) => session.status === filter);
+
+  const SkeletonCard = () => <div className="p-6 rounded-3xl border border-border bg-glass-white/5 animate-pulse h-[250px]" />;
 
   return (
     <motion.div
@@ -65,9 +82,15 @@ const MySessions = () => {
           transition={{ duration: 0.3 }}
           className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"
         >
-          {filteredSessions.length > 0 ? (
+          {loading ? (
+            [...Array(3)].map((_, i) => <SkeletonCard key={i} />)
+          ) : error ? (
+            <div className="col-span-full text-center py-10 text-error">
+              <p>{error}</p>
+            </div>
+          ) : filteredSessions.length > 0 ? (
             filteredSessions.map((session) => (
-              <SessionCard key={session.id} session={session} />
+              <SessionCard key={session._id || session.id} session={session} />
             ))
           ) : (
             <motion.div className="col-span-full text-center py-10">
