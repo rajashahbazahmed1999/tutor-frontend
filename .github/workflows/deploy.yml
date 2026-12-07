@@ -1,0 +1,35 @@
+name: Deploy Tutor Frontend
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: tutor-frontend-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy frontend to VPS
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT }}
+          script: |
+            set -e
+            export PATH="/root/.nvm/versions/node/v22.23.5/bin:$PATH"
+            node -v
+            npm -v
+            cd /var/www/tutor-frontend
+            git pull --ff-only origin master
+            npm ci
+            npm run build
+            test -s dist/index.html
+            echo "Frontend deployment successful"
