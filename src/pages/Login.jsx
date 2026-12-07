@@ -48,7 +48,7 @@ const Login = () => {
              <SiYouhodler size={40} className="text-primary" />
           </div>
           <h1 className="text-3xl font-bold text-text-primary">
-            Welcome Back 123445
+            Welcome Back User
           </h1>
           <p className="text-text-secondary">
             Login to continue your learning journey.
