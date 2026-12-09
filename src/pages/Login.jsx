@@ -51,7 +51,7 @@ const Login = () => {
             Welcome Back User
           </h1>
           <p className="text-text-secondary">
-            Login to continue your learning journey. and gr
+            Login to continue your learning journey. and grow with us
           </p>
         </div>
 
