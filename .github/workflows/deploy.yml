@@ -46,7 +46,7 @@ jobs:
           username: ${{ secrets.SMTP_USERNAME }}
           password: ${{ secrets.SMTP_PASSWORD }}
           subject: "FAILED: Tutor Frontend Deployment"
-          to: ${{ secrets.ALERT_EMAIL }}
+          to: to: ${{ github.event.pusher.email }}
           from: Tutor Platform Deployment <${{ secrets.SMTP_USERNAME }}>
           body: |
             ALERT: Tutor Frontend Deployment Failed!
